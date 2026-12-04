@@ -527,6 +527,16 @@ function letItSnow() {
 
 /* ---------- Start ---------- */
 
+/* ---------- PWA: service worker pro offline režim a instalaci ---------- */
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {
+      // bez service workeru stránka funguje dál, jen ne offline
+    });
+  });
+}
+
 gifts = loadGifts();
 updateCountdown();
 letItSnow();
