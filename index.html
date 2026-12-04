@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Dopis Ježíškovi – zapište si svá vánoční přání.">
+  <meta name="theme-color" content="#7a1420">
+  <title>Dopis Ježíškovi</title>
+  <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <header class="hero">
+    <svg class="hero__star" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 4 L61 38 L96 38 L68 59 L78 94 L50 73 L22 94 L32 59 L4 38 L39 38 Z"/>
+    </svg>
+    <p class="hero__kicker">Milý Ježíšku,</p>
+    <h1 class="hero__title">Dopis Ježíškovi</h1>
+    <p class="hero__lead">Napište svá přání a dopis položte za okno – Ježíšek si ho vyzvedne.</p>
+    <p class="countdown" id="countdown" aria-live="polite"></p>
+  </header>
+
+  <main class="container">
+    <section class="card letter" aria-labelledby="form-title">
+      <h2 id="form-title" class="card__title">Nové přání</h2>
+
+      <form id="gift-form" class="form" novalidate>
+        <input type="hidden" id="gift-id">
+
+        <div class="field">
+          <label for="gift-for">Pro koho</label>
+          <input type="text" id="gift-for" name="for" maxlength="60" placeholder="např. Anička" autocomplete="off" required>
+          <p class="field__error" id="gift-for-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="gift-name">Co si přeji</label>
+          <input type="text" id="gift-name" name="name" maxlength="100" placeholder="např. sáňky" autocomplete="off" required>
+          <p class="field__error" id="gift-name-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="gift-note">Poznámka pro Ježíška <span class="optional">(nepovinné)</span></label>
+          <textarea id="gift-note" name="note" rows="3" maxlength="300" placeholder="barva, velikost, kde se dá sehnat…"></textarea>
+        </div>
+
+        <fieldset class="field priority">
+          <legend>Jak moc si to přeji</legend>
+          <div class="priority__options">
+            <input type="radio" id="p1" name="priority" value="1">
+            <label for="p1" title="Trochu">★</label>
+            <input type="radio" id="p2" name="priority" value="2" checked>
+            <label for="p2" title="Docela">★</label>
+            <input type="radio" id="p3" name="priority" value="3">
+            <label for="p3" title="Moc a moc">★</label>
+          </div>
+        </fieldset>
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary" id="submit-btn">Poslat Ježíškovi</button>
+          <button type="button" class="btn btn--ghost" id="cancel-btn" hidden>Zrušit úpravy</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title" class="card__title">Pod stromečkem</h2>
+        <span class="badge" id="gift-count">0</span>
+      </div>
+
+      <div class="filter" id="filter-wrap" hidden>
+        <label for="filter" class="visually-hidden">Filtrovat podle osoby</label>
+        <select id="filter">
+          <option value="">Všichni</option>
+        </select>
+      </div>
+
+      <ul class="gift-list" id="gift-list" aria-live="polite"></ul>
+
+      <p class="empty" id="empty">
+        Pod stromečkem je zatím prázdno.<br>Napište Ježíškovi první přání!
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Veselé Vánoce a šťastný nový rok ✦ Přání se ukládají jen ve vašem prohlížeči.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

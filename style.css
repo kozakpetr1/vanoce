@@ -1,0 +1,508 @@
+/* =========================================================
+   Dopis Ježíškovi – mobile first
+   ========================================================= */
+
+/* ---------- Písma (lokálně, licence SIL OFL 1.1 – viz fonts/OFL-*.txt) ---------- */
+/* latin-ext */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/lora-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/lora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lora-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lora-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/great-vibes-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/great-vibes-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --night: #0f1d33;
+  --night-2: #18294a;
+  --paper: #fbf5e6;
+  --paper-edge: #efe2c2;
+  --ink: #3a2a1d;
+  --ink-soft: #6d5a48;
+  --red: #9b1b2a;
+  --red-dark: #7a1420;
+  --green: #1f5a3a;
+  --green-light: #2f7a52;
+  --gold: #d6a84a;
+  --gold-light: #f1d38c;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", "Segoe Script", cursive;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at top, rgba(214, 168, 74, .18), transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--night-2) 70%, #23395e 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Sníh ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.flake {
+  position: absolute;
+  top: -10px;
+  color: #fff;
+  opacity: .8;
+  user-select: none;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translate3d(var(--drift, 20px), 110vh, 0) rotate(360deg); }
+}
+
+/* ---------- Hlavička ---------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2.5rem 1.25rem 1.5rem;
+  color: var(--paper);
+}
+.hero__star {
+  width: 56px;
+  height: 56px;
+  fill: var(--gold);
+  filter: drop-shadow(0 0 12px rgba(241, 211, 140, .8));
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 22px rgba(241, 211, 140, 1)); }
+}
+.hero__kicker {
+  margin: .5rem 0 0;
+  font-style: italic;
+  color: var(--gold-light);
+}
+.hero__title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 12vw, 4.8rem);
+  line-height: 1.1;
+  color: var(--gold-light);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .5);
+}
+.hero__lead {
+  margin: .5rem auto 0;
+  max-width: 32ch;
+  opacity: .9;
+}
+.countdown {
+  display: inline-block;
+  margin: 1rem 0 0;
+  padding: .35rem 1rem;
+  border: 1px solid rgba(214, 168, 74, .5);
+  border-radius: 999px;
+  font-size: .9rem;
+  color: var(--gold-light);
+  background: rgba(0, 0, 0, .2);
+}
+.countdown:empty { display: none; }
+
+/* ---------- Layout ---------- */
+.container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+.card {
+  position: relative;
+  padding: 1.5rem 1.25rem;
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card::before {
+  /* zlatý rámeček */
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--paper-edge);
+  border-radius: calc(var(--radius) - 4px);
+  pointer-events: none;
+}
+.card__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  color: var(--red);
+}
+
+/* Dopis – papír s linkami a větvičkou */
+.letter {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(155, 27, 42, .07) 31px 32px),
+    var(--paper);
+}
+.letter::after {
+  /* větvička jmelí / chvojí v rohu */
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: -8px;
+  width: 92px;
+  height: 70px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 70'%3E%3Cg stroke='%231f5a3a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M10 60 Q45 40 85 10'/%3E%3Cpath d='M30 49 l-8 -12 M30 49 l4 12 M45 40 l-6 -13 M45 40 l6 12 M60 30 l-5 -13 M60 30 l7 11 M74 20 l-4 -12 M74 20 l8 9'/%3E%3C/g%3E%3Ccircle cx='40' cy='48' r='5' fill='%239b1b2a'/%3E%3Ccircle cx='48' cy='52' r='5' fill='%23b3263a'/%3E%3Ccircle cx='44' cy='42' r='4' fill='%237a1420'/%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+}
+
+/* ---------- Formulář ---------- */
+.form { display: grid; gap: 1rem; }
+
+.field { display: grid; gap: .35rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+
+.field label,
+.field legend {
+  font-weight: 600;
+  color: var(--ink);
+}
+.optional { font-weight: 400; color: var(--ink-soft); font-size: .9em; }
+
+.field input[type="text"],
+.field textarea,
+.filter select {
+  width: 100%;
+  padding: .75rem .9rem;
+  font: inherit;
+  font-size: 16px; /* zabrání zoomu na iOS */
+  color: var(--ink);
+  background: rgba(255, 255, 255, .75);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { resize: vertical; min-height: 5rem; }
+
+.field input:focus,
+.field textarea:focus,
+.filter select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(214, 168, 74, .3);
+}
+.field input[aria-invalid="true"] { border-color: var(--red); }
+
+.field__error {
+  margin: 0;
+  min-height: 1em;
+  font-size: .85rem;
+  color: var(--red);
+}
+.field__error:empty { min-height: 0; }
+
+/* Hvězdičky priority */
+.priority__options { display: flex; gap: .25rem; }
+.priority__options input {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+}
+.priority__options label {
+  font-size: 2rem;
+  line-height: 1;
+  padding: .15rem .25rem;
+  cursor: pointer;
+  color: #d9cdb3;
+  transition: color .15s, transform .15s;
+}
+/* rozsvítí hvězdy do vybrané včetně */
+.priority__options:has(input:checked) label { color: var(--gold); }
+.priority__options input:checked + label ~ label { color: #d9cdb3; }
+.priority__options label:hover { transform: scale(1.15); }
+.priority__options input:focus-visible + label {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.form__actions { display: grid; gap: .75rem; margin-top: .25rem; }
+
+/* ---------- Tlačítka ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 48px;
+  padding: .7rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  transition: transform .15s, background-color .2s, box-shadow .2s;
+}
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.btn--primary {
+  color: #fff;
+  background: linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
+  box-shadow: 0 4px 14px rgba(122, 20, 32, .4);
+}
+.btn--primary:hover { background: var(--red-dark); }
+
+.btn--ghost {
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--paper-edge);
+}
+.btn--ghost:hover { background: rgba(0, 0, 0, .04); }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn:hover { background: rgba(0, 0, 0, .06); color: var(--ink); }
+.icon-btn--danger:hover { background: rgba(155, 27, 42, .1); color: var(--red); }
+.icon-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* ---------- Seznam dárků ---------- */
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.list-head .card__title { margin-bottom: .5rem; }
+
+.badge {
+  min-width: 2rem;
+  padding: .2rem .6rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--green);
+  border-radius: 999px;
+}
+
+.filter { margin-bottom: 1rem; }
+
+.gift-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .9rem;
+}
+
+.gift {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: .75rem;
+  align-items: start;
+  padding: 1rem .75rem 1rem 1rem;
+  background: #fff;
+  border-radius: 12px;
+  border-left: 5px solid var(--red);
+  box-shadow: 0 2px 8px rgba(58, 42, 29, .1);
+  animation: pop .35s ease-out;
+}
+.gift:nth-child(3n + 2) { border-left-color: var(--green); }
+.gift:nth-child(3n + 3) { border-left-color: var(--gold); }
+.gift.is-editing { outline: 2px dashed var(--gold); outline-offset: 2px; }
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+}
+
+.gift__icon {
+  width: 40px;
+  height: 40px;
+}
+.gift__body { min-width: 0; }
+.gift__name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.gift__for {
+  margin: .1rem 0 0;
+  font-size: .9rem;
+  color: var(--ink-soft);
+}
+.gift__for strong { color: var(--green); }
+.gift__stars {
+  color: var(--gold);
+  letter-spacing: .1em;
+  font-size: .95rem;
+}
+.gift__stars .off { color: #e4dac4; }
+.gift__note {
+  margin: .4rem 0 0;
+  font-size: .92rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.gift__actions { display: flex; flex-direction: column; }
+
+.gift.is-removing {
+  animation: remove .3s ease-in forwards;
+}
+@keyframes remove {
+  to { opacity: 0; transform: translateX(30px); }
+}
+
+.empty {
+  margin: 1rem 0 .5rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.empty[hidden] { display: none; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 10;
+  max-width: calc(100% - 2rem);
+  padding: .75rem 1.25rem;
+  color: var(--paper);
+  background: var(--green);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transform: translate(-50%, 150%);
+  opacity: 0;
+  transition: transform .3s, opacity .3s;
+  pointer-events: none;
+}
+.toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---------- Patička ---------- */
+.footer {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 1rem 2rem;
+  text-align: center;
+  font-size: .85rem;
+  color: rgba(251, 245, 230, .7);
+}
+.footer p { margin: 0; }
+
+/* =========================================================
+   Větší obrazovky
+   ========================================================= */
+@media (min-width: 600px) {
+  .card { padding: 2rem; }
+  .form__actions { display: flex; flex-wrap: wrap; }
+  .gift__actions { flex-direction: row; }
+}
+
+@media (min-width: 900px) {
+  .hero { padding-top: 3.5rem; }
+  .container {
+    grid-template-columns: minmax(340px, 5fr) 7fr;
+    align-items: start;
+    gap: 2rem;
+    padding: 0 2rem 3rem;
+  }
+  .letter {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .snow { display: none; }
+}
