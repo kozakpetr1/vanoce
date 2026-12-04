@@ -371,27 +371,158 @@ function updateCountdown() {
 
 /* ---------- Sníh ---------- */
 
+/**
+ * Sníh na canvasu. Každá vločka má hloubku z (0 = daleko, 1 = blízko),
+ * podle které se řídí velikost, rychlost, průhlednost i vliv větru (paralaxa).
+ * Vločky se kývají do stran, vítr se plynule mění a občas zafouká poryv.
+ * Nejbližší vločky jsou větší a rozostřené, jako by byly mimo ohnisko.
+ */
 function letItSnow() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.getElementById('snow');
+  const ctx = canvas && canvas.getContext('2d');
+  if (!ctx) return;
 
-  const container = document.querySelector('.snow');
-  const count = window.innerWidth < 600 ? 25 : 50;
-  const symbols = ['❄', '❅', '❆', '•'];
-  const fragment = document.createDocumentFragment();
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 
-  for (let i = 0; i < count; i++) {
-    const flake = document.createElement('span');
-    flake.className = 'flake';
-    flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    flake.style.left = `${Math.random() * 100}%`;
-    flake.style.fontSize = `${8 + Math.random() * 14}px`;
-    flake.style.opacity = (0.3 + Math.random() * 0.6).toFixed(2);
-    flake.style.animationDuration = `${8 + Math.random() * 12}s`;
-    flake.style.animationDelay = `${-Math.random() * 20}s`;
-    flake.style.setProperty('--drift', `${-40 + Math.random() * 80}px`);
-    fragment.appendChild(flake);
+  // Předkreslené „sprity“ vloček – kreslení obrázku je rychlejší než gradient pro každou vločku
+  function makeSprite(stops) {
+    const size = 64;
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = size;
+    const g = sprite.getContext('2d');
+    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    stops.forEach(([offset, alpha]) => grad.addColorStop(offset, `rgba(255, 255, 255, ${alpha})`));
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+    return sprite;
   }
-  container.appendChild(fragment);
+  const sharpSprite = makeSprite([[0, 1], [0.35, 0.95], [0.6, 0.35], [1, 0]]);
+  const softSprite = makeSprite([[0, 0.55], [0.4, 0.3], [1, 0]]);
+
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+  let running = false;
+  let lastTime = 0;
+  let rafId = 0;
+
+  // vítr: plynulá složka + občasné poryvy
+  let gust = 0;
+  let gustTarget = 0;
+  let nextGustAt = 0;
+
+  function createFlake(anywhere, depth) {
+    const bokeh = depth ? depth.bokeh : Math.random() < 0.025;
+    const z = depth ? depth.z : bokeh ? 1 : Math.pow(Math.random(), 1.6) * 0.95;
+    return {
+      x: Math.random() * (width + 100) - 50,
+      y: anywhere ? Math.random() * height : -20 - Math.random() * 40,
+      z,
+      bokeh,
+      radius: bokeh ? 9 + Math.random() * 7 : 1.1 + z * 4.2,
+      speed: bokeh ? 60 + Math.random() * 30 : 16 + z * 62 + Math.random() * 10, // px/s
+      swayAmp: (4 + Math.random() * 14) * (0.4 + z),
+      swayFreq: 0.3 + Math.random() * 0.9,
+      phase: Math.random() * Math.PI * 2,
+      alpha: bokeh ? 0.22 + Math.random() * 0.12 : 0.3 + z * 0.6,
+    };
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const target = Math.round(Math.min(280, Math.max(60, (width * height) / 6500)));
+    while (flakes.length < target) flakes.push(createFlake(true));
+    if (flakes.length > target) flakes.length = target;
+    flakes.sort((a, b) => a.z - b.z); // vzdálené vločky kreslíme první
+  }
+
+  function windAt(t) {
+    if (t > nextGustAt) {
+      gustTarget = (Math.random() - 0.35) * 90;
+      nextGustAt = t + 4 + Math.random() * 8;
+    }
+    gust += (gustTarget - gust) * 0.01;
+    gustTarget *= 0.995;
+    return 14 * Math.sin(t * 0.07) + 8 * Math.sin(t * 0.21 + 1.3) + gust;
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, width, height);
+    for (const f of flakes) {
+      const x = f.x + Math.sin(t * f.swayFreq + f.phase) * f.swayAmp;
+      const size = f.radius * 2;
+      ctx.globalAlpha = f.alpha;
+      ctx.drawImage(f.bokeh ? softSprite : sharpSprite, x - f.radius, f.y - f.radius, size, size);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function update(dt, t) {
+    const wind = windAt(t);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.y += f.speed * dt;
+      f.x += wind * (0.3 + f.z) * dt;
+
+      if (f.y - f.radius > height) {
+        flakes[i] = createFlake(false, f); // stejná hloubka → zachová pořadí kreslení
+      } else if (f.x < -60) {
+        f.x += width + 120;
+      } else if (f.x > width + 60) {
+        f.x -= width + 120;
+      }
+    }
+  }
+
+  function frame(now) {
+    const t = now / 1000;
+    const dt = Math.min(0.05, t - lastTime || 0.016);
+    lastTime = t;
+    update(dt, t);
+    draw(t);
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (running || motionQuery.matches || document.hidden) return;
+    running = true;
+    lastTime = performance.now() / 1000;
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    running = false;
+    cancelAnimationFrame(rafId);
+  }
+
+  function refresh() {
+    if (motionQuery.matches) {
+      stop();
+      draw(0); // statický sníh bez pohybu
+    } else {
+      start();
+    }
+  }
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resize();
+      if (!running) draw(0);
+    }, 150);
+  });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : refresh()));
+  motionQuery.addEventListener('change', refresh);
+
+  resize();
+  refresh();
 }
 
 /* ---------- Start ---------- */

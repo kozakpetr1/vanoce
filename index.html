@@ -6,14 +6,91 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Dopis Ježíškovi – zapište si svá vánoční přání.">
-  <meta name="theme-color" content="#7a1420">
+  <meta name="theme-color" content="#0a1226">
   <title>Dopis Ježíškovi</title>
   <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
+  <div class="landscape" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <symbol id="tree" viewBox="0 0 40 68">
+          <path d="M20 0 L30 20 H25 L34 38 H28 L38 58 H2 L12 38 H6 L15 20 H10 Z" fill="#0c1730"/>
+          <path d="M20 0 L25 10 L20 8 L15 10 Z M10 20 H30 L27 24 L20 21 L13 24 Z M6 38 H34 L30 42 L20 39 L10 42 Z" fill="#9fb2d6" opacity=".55"/>
+          <rect x="17" y="58" width="6" height="10" fill="#0a1328"/>
+        </symbol>
+        <radialGradient id="glow">
+          <stop offset="0" stop-color="#f7d58a" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#f7d58a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="hill-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a3d68"/><stop offset="1" stop-color="#18264a"/>
+        </linearGradient>
+        <linearGradient id="hill-mid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3b5286"/><stop offset="1" stop-color="#22355f"/>
+        </linearGradient>
+        <linearGradient id="hill-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5a73a8"/><stop offset=".35" stop-color="#3a5285"/><stop offset="1" stop-color="#2a3f6c"/>
+        </linearGradient>
+      </defs>
+
+      <!-- vzdálené kopce s lesem -->
+      <path d="M0 118 C180 84 360 104 540 92 S880 62 1080 86 S1340 70 1440 88 V220 H0 Z" fill="url(#hill-back)"/>
+      <g opacity=".7">
+        <use href="#tree" x="120" y="82" width="16" height="27"/>
+        <use href="#tree" x="140" y="86" width="13" height="22"/>
+        <use href="#tree" x="420" y="78" width="15" height="25"/>
+        <use href="#tree" x="438" y="82" width="12" height="20"/>
+        <use href="#tree" x="1180" y="62" width="16" height="27"/>
+        <use href="#tree" x="1200" y="66" width="13" height="22"/>
+        <use href="#tree" x="1216" y="64" width="15" height="25"/>
+      </g>
+
+      <!-- střední kopec s kostelíkem a chalupou -->
+      <path d="M0 160 C220 124 420 150 640 136 S960 104 1180 130 S1380 126 1440 136 V220 H0 Z" fill="url(#hill-mid)"/>
+
+      <g>
+        <circle cx="790" cy="112" r="46" fill="url(#glow)"/>
+        <!-- kostel -->
+        <rect x="748" y="100" width="52" height="30" fill="#0e1830"/>
+        <path d="M743 101 L774 80 L805 101 Z" fill="#0e1830"/>
+        <path d="M743 101 L774 80 L805 101 L800 101 L774 84 L748 101 Z" fill="#c9d6ee" opacity=".7"/>
+        <rect x="798" y="72" width="18" height="58" fill="#0e1830"/>
+        <path d="M795 73 L807 38 L819 73 Z" fill="#0e1830"/>
+        <path d="M807 26 V38 M802 31 H812" stroke="#e8bd62" stroke-width="2" stroke-linecap="round"/>
+        <rect x="758" y="108" width="7" height="12" rx="3.5" fill="#f3c66b"/>
+        <rect x="771" y="108" width="7" height="12" rx="3.5" fill="#f3c66b"/>
+        <rect x="784" y="108" width="7" height="12" rx="3.5" fill="#f3c66b"/>
+        <rect x="804" y="82" width="6" height="9" rx="3" fill="#f3c66b"/>
+        <circle cx="807" cy="100" r="3.5" fill="#f3c66b" opacity=".85"/>
+      </g>
+
+      <g>
+        <circle cx="540" cy="134" r="30" fill="url(#glow)"/>
+        <!-- chalupa -->
+        <rect x="520" y="128" width="40" height="22" fill="#0e1830"/>
+        <path d="M514 129 L540 110 L566 129 Z" fill="#0e1830"/>
+        <path d="M514 129 L540 110 L566 129 L560 129 L540 114 L520 129 Z" fill="#c9d6ee" opacity=".7"/>
+        <rect x="550" y="110" width="6" height="12" fill="#0e1830"/>
+        <rect x="528" y="135" width="8" height="8" rx="1" fill="#f3c66b"/>
+        <rect x="544" y="135" width="8" height="8" rx="1" fill="#f3c66b"/>
+      </g>
+
+      <!-- přední kopec se smrky -->
+      <path d="M0 188 C300 160 520 194 800 180 S1200 158 1440 182 V220 H0 Z" fill="url(#hill-front)"/>
+      <use href="#tree" x="60" y="128" width="34" height="58"/>
+      <use href="#tree" x="92" y="146" width="24" height="41"/>
+      <use href="#tree" x="350" y="138" width="30" height="51"/>
+      <use href="#tree" x="940" y="128" width="30" height="51"/>
+      <use href="#tree" x="968" y="142" width="22" height="38"/>
+      <use href="#tree" x="1300" y="116" width="36" height="61"/>
+      <use href="#tree" x="1334" y="134" width="26" height="44"/>
+    </svg>
+  </div>
+
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
   <header class="hero">
     <svg class="hero__star" viewBox="0 0 100 100" aria-hidden="true">
